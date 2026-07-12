@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>منصة التداول - CryptoVault</title>
+    <meta name="description" content="منصة تداول العملات الرقمية - CryptoVault">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CryptoVault">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="CryptoVault">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%233b82f6'/><stop offset='100%25' style='stop-color:%236366f1'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='url(%23g)'/><text x='50' y='68' text-anchor='middle' fill='white' font-size='55' font-weight='bold'>₿</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%233b82f6'/><stop offset='100%25' style='stop-color:%236366f1'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='url(%23g)'/><text x='50' y='68' text-anchor='middle' fill='white' font-size='55' font-weight='bold'>₿</text></svg>">
+
+    <style>
+        :root {
+            --bg: #f0f4f8;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f8fafc;
+            --text: #1a202c;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-light: #eff6ff;
+            --positive: #10b981;
+            --positive-bg: #ecfdf5;
+            --negative: #ef4444;
+            --negative-bg: #fef2f2;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --card-shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.05);
+            --nav-bg: #ffffff;
+            --nav-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            --input-bg: #f8fafc;
+            --input-border: #e2e8f0;
+            --input-focus: #3b82f6;
+            --badge-bg: #f1f5f9;
+            --overlay: rgba(0, 0, 0, 0.4);
+            --glass: rgba(255, 255, 255, 0.7);
+            --chart-grid: #e2e8f0;
+            --toggle-bg: #e2e8f0;
+            --toggle-dot: #ffffff;
+            --gradient-1: #3b82f6;
+            --gradient-2: #8b5cf6;
+            --gradient-card: linear-gradient(135deg, #3b82f6, #6366f1);
+            --donut-bg: #e5e7eb;
+            --install-bg: #f0fdf4;
+            --install-border: #bbf7d0;
+            --install-text: #166534;
+        }
+
+        .dark-mode {
+            --bg: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #1a2235;
+            --text: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #334155;
+            --accent: #60a5fa;
+            --accent-hover: #3b82f6;
+            --accent-light: #1e3a5f;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+            --card-shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.4), 0 4px 10px rgba(0, 0, 0, 0.3);
+            --nav-bg: #1e293b;
+            --nav-shadow: 0 -2px 15px rgba(0, 0, 0, 0.4);
+            --input-bg: #1a2235;
+            --input-border: #334155;
+            --input-focus: #60a5fa;
+            --badge-bg: #334155;
+            --overlay: rgba(0, 0, 0, 0.7);
+            --glass: rgba(30, 41, 59, 0.8);
+            --chart-grid: #334155;
+            --toggle-bg: #475569;
+            --toggle-dot: #f1f5f9;
+            --gradient-1: #60a5fa;
+            --gradient-2: #a78bfa;
+            --gradient-card: linear-gradient(135deg, #4f46e5, #7c3aed);
+            --donut-bg: #334155;
+            --install-bg: #064e3b;
+            --install-border: #047857;
+            --install-text: #d1fae5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tajawal', 'Cairo', 'Helvetica Neue', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.6;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-font-smoothing: antialiased;
+            overflow: hidden;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: var(--bg);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (min-width: 769px) {
+            .app-container {
+                min-height: 90vh;
+                min-height: 90dvh;
+                max-height: 95vh;
+                max-height: 95dvh;
+                border-radius: 24px;
+                margin: 2vh auto;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 0 0 1px var(--border);
+            }
+        }
+
+        /* ==================== شاشات تسجيل الدخول والاشتراك ==================== */
+        .auth-screen {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: var(--bg);
+            z-index: 10;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .auth-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-20px);
+            z-index: 0;
+        }
+        .auth-screen.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0);
+            z-index: 10;
+        }
+
+        .auth-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 22px;
+            background: var(--gradient-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.35);
+            animation: logoFloat 3s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        @keyframes logoFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+        .auth-logo svg {
+            width: 44px;
+            height: 44px;
+            fill: #fff;
+        }
+
+        .auth-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+        }
+        .auth-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .auth-card {
+            width: 100%;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 28px 24px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        /* زر التثبيت في شاشة تسجيل الدخول */
+        .install-banner {
+            width: 100%;
+            background: var(--install-bg);
+            border: 2px solid var(--install-border);
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeSlideIn 0.5s ease;
+            flex-shrink: 0;
+        }
+        .install-banner:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+        }
+        .install-banner:active {
+            transform: scale(0.97);
+        }
+        .install-banner.hidden-banner {
+            display: none;
+        }
+        .install-banner .install-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--gradient-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            color: #fff;
+        }
+        .install-banner .install-text {
+            flex: 1;
+            min-width: 0;
+        }
+        .install-banner .install-text strong {
+            display: block;
+            font-size: 14px;
+            color: var(--install-text);
+            line-height: 1.3;
+        }
+        .install-banner .install-text span {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .install-banner .install-arrow {
+            font-size: 20px;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            letter-spacing: 0.2px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 13px 16px;
+            border: 2px solid var(--input-border);
+            border-radius: 12px;
+            font-size: 15px;
+            background: var(--input-bg);
+            color: var(--text);
+            transition: all 0.25s ease;
+            font-family: inherit;
+            outline: none;
+        }
+        .form-group input:focus {
+            border-color: var(--input-focus);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            background: var(--bg-secondary);
+        }
+        .form-group input.error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.08);
+            animation: shake 0.5s ease;
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-6px);
+            }
+            40% {
+                transform: translateX(6px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .error-msg {
+            font-size: 12px;
+            color: #ef4444;
+            margin-top: 5px;
+            display: none;
+            font-weight: 500;
+        }
+        .error-msg.visible {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: var(--gradient-card);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(59, 130, 246, 0.4);
+        }
+        .btn-primary:active {
+            transform: scale(0.97);
+            transition: transform 0.1s ease;
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--border);
+            margin-top: 10px;
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+        .btn-install {
+            background: #10b981;
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-install:hover {
+            background: #059669;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+        .btn-danger {
+            background: #ef4444;
+            color: #fff;
+            margin-top: 10px;
+        }
+        .btn-sm {
+            padding: 10px 18px;
+            font-size: 13px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .auth-switch a {
+            color: var(--accent);
+            cursor: pointer;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .auth-switch a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        /* ==================== المنصة الرئيسية ==================== */
+        .platform-screen {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+            z-index: 5;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .platform-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.96);
+            z-index: 0;
+        }
+        .platform-screen.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: scale(1);
+            z-index: 5;
+        }
+
+        /* الهيدر */
+        .platform-header {
+            padding: 16px 20px 12px;
+            padding-top: max(16px, env(safe-area-inset-top));
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-shrink: 0;
+            z-index: 20;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .header-logo-sm {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--gradient-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .header-logo-sm svg {
+            width: 20px;
+            height: 20px;
+            fill: #fff;
+        }
+        .header-info {
+            min-width: 0;
+        }
+        .header-info h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .header-info .uid-badge {
+            font-size: 10px;
+            color: var(--text-muted);
+            background: var(--badge-bg);
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-top: 2px;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .header-install-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--accent-light);
+            border: 2px solid var(--accent);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            color: var(--accent);
+            flex-shrink: 0;
+            position: relative;
+        }
+        .header-install-btn:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: scale(1.05);
+        }
+        .header-install-btn.hidden-btn {
+            display: none;
+        }
+        .header-install-btn .pulse-dot {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            width: 10px;
+            height: 10px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            border: 2px solid var(--bg-secondary);
+        }
+        .theme-toggle {
+            width: 48px;
+            height: 28px;
+            background: var(--toggle-bg);
+            border-radius: 28px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.35s ease;
+            flex-shrink: 0;
+            border: 2px solid var(--border);
+        }
+        .theme-toggle .dot {
+            width: 22px;
+            height: 22px;
+            background: var(--toggle-dot);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+        .theme-toggle .dot {
+            right: 3px;
+        }
+        .dark-mode .theme-toggle .dot {
+            right: 21px;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.4;
+                transform: scale(1.5);
+            }
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            padding-bottom: 90px;
+            padding-bottom: calc(90px + env(safe-area-inset-bottom));
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        .main-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .main-content::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 10px;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeSlideIn 0.4s ease;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* كاردات */
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 18px;
+            padding: 18px 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 14px;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            box-shadow: var(--card-shadow-hover);
+        }
+        .card-accent {
+            background: var(--gradient-card);
+            color: #fff;
+            border: none;
+            box-shadow: 0 8px 28px rgba(59, 130, 246, 0.3);
+        }
+        .card-accent .text-muted {
+            color: rgba(255, 255, 255, 0.75) !important;
+        }
+        .card-accent .text-secondary {
+            color: rgba(255, 255, 255, 0.85) !important;
+        }
+
+        .balance-large {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+        .balance-change {
+            font-size: 13px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        .balance-change.positive {
+            background: var(--positive-bg);
+            color: var(--positive);
+        }
+        .balance-change.negative {
+            background: var(--negative-bg);
+            color: var(--negative);
+        }
+
+        .crypto-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            gap: 10px;
+            transition: background 0.2s;
+            cursor: pointer;
+            border-radius: 8px;
+            padding: 10px 8px;
+            margin: 0 -8px;
+        }
+        .crypto-row:last-child {
+            border-bottom: none;
+        }
+        .crypto-row:hover {
+            background: var(--bg-tertiary);
+        }
+        .crypto-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 15px;
+            color: #fff;
+        }
+        .crypto-icon.btc {
+            background: #f7931a;
+        }
+        .crypto-icon.eth {
+            background: #627eea;
+        }
+        .crypto-icon.sol {
+            background: #14f195;
+            color: #000;
+        }
+        .crypto-icon.usdt {
+            background: #26a17b;
+        }
+        .crypto-icon.xrp {
+            background: #23292f;
+        }
+        .crypto-icon.ada {
+            background: #0033ad;
+        }
+
+        .crypto-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .crypto-info .name {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text);
+        }
+        .crypto-info .symbol {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .crypto-price {
+            text-align: left;
+        }
+        .crypto-price .price {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text);
+        }
+        .crypto-price .change {
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .change.up {
+            color: var(--positive);
+        }
+        .change.down {
+            color: var(--negative);
+        }
+
+        /* Donut chart */
+        .donut-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            flex-shrink: 0;
+        }
+        .donut-ring {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: conic-gradient(#f7931a 0% 35%, #627eea 35% 60%, #14f195 60% 80%, #26a17b 80% 100%);
+            mask: radial-gradient(transparent 58%, #000 60%);
+            -webkit-mask: radial-gradient(transparent 58%, #000 60%);
+        }
+        .dark-mode .donut-ring {
+            background: conic-gradient(#f7931a 0% 35%, #627eea 35% 60%, #14f195 60% 80%, #26a17b 80% 100%);
+        }
+
+        .sparkline-svg {
+            width: 80px;
+            height: 30px;
+            flex-shrink: 0;
+        }
+        .sparkline-svg polyline {
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .sparkline-svg .up {
+            stroke: #10b981;
+        }
+        .sparkline-svg .down {
+            stroke: #ef4444;
+        }
+
+        /* شريط التنقل السفلي */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--nav-bg);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 8px 8px max(14px, env(safe-area-inset-bottom));
+            box-shadow: var(--nav-shadow);
+            z-index: 20;
+            gap: 4px;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 14px;
+            transition: all 0.3s ease;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 600;
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        .nav-item.active {
+            color: var(--accent);
+            background: var(--accent-light);
+        }
+        .nav-item svg {
+            width: 22px;
+            height: 22px;
+            transition: all 0.3s ease;
+        }
+        .nav-item.active svg {
+            stroke: var(--accent);
+            fill: var(--accent-light);
+        }
+        .nav-item .badge {
+            position: absolute;
+            top: 4px;
+            right: 14px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            font-size: 0;
+        }
+
+        /* Toast */
+        .toast {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120px);
+            background: #1a202c;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 100;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            white-space: nowrap;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast.success {
+            background: #10b981;
+        }
+        .toast.error {
+            background: #ef4444;
+        }
+        .toast.install-toast {
+            background: #6366f1;
+            pointer-events: all;
+            cursor: pointer;
+            white-space: normal;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        /* Sync animation */
+        .sync-indicator {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .status-dot.online {
+            background: #10b981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+        }
+        .status-dot.offline {
+            background: #ef4444;
+        }
+
+        /* Responsive */
+        @media (max-width: 400px) {
+            .balance-large {
+                font-size: 28px;
+            }
+            .card {
+                padding: 14px 16px;
+            }
+            .auth-card {
+                padding: 20px 16px;
+            }
+            .nav-item {
+                font-size: 10px;
+                padding: 6px 8px;
+            }
+            .nav-item svg {
+                width: 20px;
+                height: 20px;
+            }
+            .install-banner {
+                padding: 10px 14px;
+            }
+            .install-banner .install-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 18px;
+            }
+            .install-banner .install-text strong {
+                font-size: 12px;
+            }
+        }
+
+        @media (display-mode: standalone) {
+            .install-banner {
+                display: none !important;
+            }
+            .header-install-btn {
+                display: none !important;
+            }
+            .toast.install-toast {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container" id="appContainer">
+
+        <!-- ==================== شاشة تسجيل الدخول ==================== -->
+        <div class="auth-screen active" id="loginScreen">
+            <div class="auth-logo">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <h2 class="auth-title">CryptoVault</h2>
+            <p class="auth-subtitle">منصة تداول العملات الرقمية</p>
+
+            <!-- بانر التثبيت في شاشة تسجيل الدخول -->
+            <div class="install-banner hidden-banner" id="loginInstallBanner" onclick="triggerInstall()">
+                <div class="install-icon">📲</div>
+                <div class="install-text">
+                    <strong>ثبّت التطبيق على هاتفك</strong>
+                    <span>وصول سريع دون الحاجة للمتصفح</span>
+                </div>
+                <div class="install-arrow">⬇️</div>
+            </div>
+
+            <div class="auth-card">
+                <div class="form-group">
+                    <label>البريد الإلكتروني أو اسم المستخدم</label>
+                    <input type="text" id="loginEmail" placeholder="أدخل البريد الإلكتروني أو اسم المستخدم" autocomplete="email">
+                    <span class="error-msg" id="loginEmailError">يرجى إدخال بريد إلكتروني صالح</span>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" autocomplete="current-password">
+                    <span class="error-msg" id="loginPasswordError">كلمة المرور مطلوبة</span>
+                </div>
+                <button class="btn btn-primary" onclick="handleLogin()">تسجيل الدخول</button>
+                <button class="btn btn-install hidden-banner" id="loginInstallBtn" onclick="triggerInstall()" style="margin-top:10px;">
+                    📲 تثبيت التطبيق على الهاتف
+                </button>
+            </div>
+            <p class="auth-switch">ليس لديك حساب؟ <a onclick="switchToRegister()">إنشاء حساب جديد</a></p>
+        </div>
+
+        <!-- ==================== شاشة إنشاء الحساب ==================== -->
+        <div class="auth-screen hidden" id="registerScreen">
+            <div class="auth-logo">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <h2 class="auth-title">إنشاء حساب جديد</h2>
+            <p class="auth-subtitle">انضم إلى منصة CryptoVault</p>
+
+            <!-- بانر التثبيت في شاشة الاشتراك -->
+            <div class="install-banner hidden-banner" id="registerInstallBanner" onclick="triggerInstall()">
+                <div class="install-icon">📲</div>
+                <div class="install-text">
+                    <strong>ثبّت التطبيق على هاتفك</strong>
+                    <span>وصول سريع دون الحاجة للمتصفح</span>
+                </div>
+                <div class="install-arrow">⬇️</div>
+            </div>
+
+            <div class="auth-card">
+                <div class="form-group">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="regUsername" placeholder="اختر اسم مستخدم (3 أحرف على الأقل)" autocomplete="username">
+                    <span class="error-msg" id="regUsernameError">يجب أن يكون اسم المستخدم 3 أحرف على الأقل</span>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="regEmail" placeholder="أدخل بريدك الإلكتروني" autocomplete="email">
+                    <span class="error-msg" id="regEmailError">يرجى إدخال بريد إلكتروني صالح</span>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="regPassword" placeholder="كلمة مرور (8 أحرف على الأقل، تحتوي على رقم)" autocomplete="new-password">
+                    <span class="error-msg" id="regPasswordError">يجب أن تكون 8 أحرف على الأقل وتحتوي على حرف ورقم</span>
+                </div>
+                <div class="form-group">
+                    <label>تأكيد كلمة المرور</label>
+                    <input type="password" id="regConfirmPassword" placeholder="أعد كتابة كلمة المرور" autocomplete="new-password">
+                    <span class="error-msg" id="regConfirmError">كلمتا المرور غير متطابقتين</span>
+                </div>
+                <button class="btn btn-primary" onclick="handleRegister()">إنشاء الحساب</button>
+                <button class="btn btn-install hidden-banner" id="registerInstallBtn" onclick="triggerInstall()" style="margin-top:10px;">
+                    📲 تثبيت التطبيق على الهاتف
+                </button>
+            </div>
+            <p class="auth-switch">لديك حساب بالفعل؟ <a onclick="switchToLogin()">تسجيل الدخول</a></p>
+        </div>
+
+        <!-- ==================== المنصة الرئيسية ==================== -->
+        <div class="platform-screen hidden" id="platformScreen">
+            <!-- الهيدر -->
+            <div class="platform-header">
+                <div class="header-left">
+                    <div class="header-logo-sm">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="2"/><text x="12" y="17" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">₿</text></svg>
+                    </div>
+                    <div class="header-info">
+                        <h3 id="headerUsername">مستخدم</h3>
+                        <span class="uid-badge" id="headerUid">UID-XXXXXXXX</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="header-install-btn hidden-btn" id="headerInstallBtn" onclick="triggerInstall()" title="تثبيت التطبيق">
+                        📲<span class="pulse-dot"></span>
+                    </button>
+                    <div class="theme-toggle" onclick="toggleTheme()" title="تبديل الوضع">
+                        <div class="dot" id="themeDot">☀️</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المحتوى -->
+            <div class="main-content" id="mainContent">
+                <!-- تبويب الرئيسية -->
+                <div class="tab-panel active" id="tabHome">
+                    <!-- بانر تثبيت داخل المحتوى -->
+                    <div class="install-banner hidden-banner" id="homeInstallBanner" onclick="triggerInstall()" style="margin-bottom:14px;">
+                        <div class="install-icon">📲</div>
+                        <div class="install-text">
+                            <strong>ثبّت التطبيق للوصول السريع</strong>
+                            <span>يظهر في درج التطبيقات مع أيقونة خاصة</span>
+                        </div>
+                        <div class="install-arrow">⬇️</div>
+                    </div>
+                    <div class="card card-accent">
+                        <p style="font-size:13px;opacity:0.85;margin-bottom:2px;">القيمة الإجمالية للمحفظة</p>
+                        <div class="balance-large" id="totalBalance">$8,167.42</div>
+                        <span class="balance-change positive" id="totalChange">+3.24% ↑</span>
+                        <div style="display:flex;align-items:center;gap:16px;margin-top:12px;flex-wrap:wrap;">
+                            <div class="donut-container">
+                                <div class="donut-ring"></div>
+                            </div>
+                            <div style="font-size:12px;color:rgba(255,255,255,0.8);line-height:1.8;">
+                                <div>🟠 BTC 35%</div><div>🔵 ETH 25%</div><div>🟢 SOL 20%</div><div>🟢 USDT 20%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4 style="margin-bottom:10px;font-size:15px;">📋 المقتنيات</h4>
+                        <div id="holdingsList"></div>
+                    </div>
+                    <div class="card">
+                        <h4 style="margin-bottom:10px;font-size:15px;">📈 آخر النشاطات</h4>
+                        <div style="font-size:13px;color:var(--text-secondary);line-height:2;">
+                            <div>• شراء 0.005 BTC - <span style="color:var(--positive);">+$335.20</span> <span style="font-size:11px;color:var(--text-muted);">منذ 12 دقيقة</span></div>
+                            <div>• بيع 0.3 ETH - <span style="color:var(--negative);">-$1,050.00</span> <span style="font-size:11px;color:var(--text-muted);">منذ 3 ساعات</span></div>
+                            <div>• إيداع USDT - <span style="color:var(--positive);">+$500.00</span> <span style="font-size:11px;color:var(--text-muted);">منذ يوم</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تبويب الأسواق -->
+                <div class="tab-panel" id="tabMarkets">
+                    <div class="card">
+                        <h4 style="margin-bottom:12px;font-size:15px;">📊 الأسواق العالمية</h4>
+                        <div id="marketsList"></div>
+                    </div>
+                </div>
+
+                <!-- تبويب المزامنة -->
+                <div class="tab-panel" id="tabSync">
+                    <div class="card" style="text-align:center;">
+                        <h4 style="margin-bottom:8px;">🔄 حالة المزامنة</h4>
+                        <div style="margin:16px 0;">
+                            <span class="status-dot online"></span>
+                            <span style="font-weight:700;color:var(--text);">متصل بالشبكة</span>
+                        </div>
+                        <p style="font-size:13px;color:var(--text-secondary);">آخر كتلة: <strong id="lastBlock">#847,291</strong></p>
+                        <p style="font-size:13px;color:var(--text-secondary);">آخر مزامنة: <strong id="lastSync">قبل 8 ثوانٍ</strong></p>
+                        <button class="btn btn-primary" onclick="syncNow()" style="margin-top:12px;" id="syncBtn">
+                            🔄 مزامنة الآن
+                        </button>
+                        <div id="syncProgress" style="margin-top:10px;display:none;">
+                            <div class="sync-indicator" style="margin:0 auto;"></div>
+                            <p style="font-size:12px;color:var(--text-muted);margin-top:6px;">جارٍ المزامنة...</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4 style="margin-bottom:8px;font-size:14px;">🌐 معلومات الشبكة</h4>
+                        <div style="font-size:13px;color:var(--text-secondary);line-height:2;">
+                            <div>الشبكة: <strong>Ethereum Mainnet</strong></div>
+                            <div>الغاز: <strong>24 Gwei</strong></div>
+                            <div>عدد العقد: <strong>6,842</strong></div>
+                            <div>حالة الشبكة: <span style="color:#10b981;">✅ مستقرة</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تبويب حسابي -->
+                <div class="tab-panel" id="tabAccount">
+                    <div class="card" style="text-align:center;">
+                        <div style="width:70px;height:70px;border-radius:50%;background:var(--gradient-card);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;font-weight:700;" id="avatarInitial">U</div>
+                        <h3 style="color:var(--text);" id="accountName">مستخدم</h3>
+                        <p style="color:var(--text-muted);font-size:13px;" id="accountEmail">user@email.com</p>
+                        <span class="uid-badge" style="font-size:12px;padding:5px 12px;" id="accountUid">UID-XXXXXXXX</span>
+                        <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">تاريخ التسجيل: <span id="accountDate">-</span></p>
+                    </div>
+                    <!-- زر التثبيت في تبويب حسابي -->
+                    <button class="btn btn-install hidden-banner" id="accountInstallBtn" onclick="triggerInstall()" style="margin-bottom:10px;">
+                        📲 تثبيت التطبيق على الهاتف
+                    </button>
+                    <div class="card">
+                        <h4 style="margin-bottom:10px;font-size:14px;">⚙️ الإعدادات</h4>
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;">
+                            <span style="color:var(--text);">الوضع الداكن</span>
+                            <div class="theme-toggle" onclick="toggleTheme()" style="cursor:pointer;">
+                                <div class="dot" id="themeDot2">🌙</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger" onclick="handleLogout()">🚪 تسجيل الخروج</button>
+                    <p style="text-align:center;font-size:11px;color:var(--text-muted);margin-top:12px;">⚠️ هذه المنصة تعليمية وهمية فقط</p>
+                </div>
+            </div>
+
+            <!-- شريط التنقل السفلي -->
+            <div class="bottom-nav" id="bottomNav">
+                <div class="nav-item active" data-tab="tabHome" onclick="switchTab('tabHome', this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    الرئيسية
+                </div>
+                <div class="nav-item" data-tab="tabMarkets" onclick="switchTab('tabMarkets', this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    الأسواق
+                </div>
+                <div class="nav-item" data-tab="tabSync" onclick="switchTab('tabSync', this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+                    مزامنة
+                    <span class="badge" id="syncBadge"></span>
+                </div>
+                <div class="nav-item" data-tab="tabAccount" onclick="switchTab('tabAccount', this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    حسابي
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script>
+        (function() {
+            // ==================== PWA - توليد الأيقونات ====================
+            function generatePwaIcon(size, bg1, bg2, textChar, textColor) {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                // خلفية متدرجة
+                const gradient = ctx.createLinearGradient(0, 0, size, size);
+                gradient.addColorStop(0, bg1);
+                gradient.addColorStop(1, bg2);
+                ctx.fillStyle = gradient;
+                const radius = size * 0.22;
+                ctx.beginPath();
+                ctx.roundRect(0, 0, size, size, radius);
+                ctx.fill();
+
+                // أيقونة بيتكوين مبسطة
+                ctx.fillStyle = textColor;
+                ctx.font = `bold ${size * 0.5}px 'Segoe UI', sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(textChar, size / 2, size / 2 + size * 0.04);
+
+                return canvas.toDataURL('image/png');
+            }
+
+            // دعم roundRect للمتصفحات القديمة
+            if (!CanvasRenderingContext2D.prototype.roundRect) {
+                CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+                    if (typeof r === 'number') r = { tl: r, tr: r, br: r, bl: r };
+                    this.beginPath();
+                    this.moveTo(x + r.tl, y);
+                    this.lineTo(x + w - r.tr, y);
+                    this.quadraticCurveTo(x + w, y, x + w, y + r.tr);
+                    this.lineTo(x + w, y + h - r.br);
+                    this.quadraticCurveTo(x + w, y + h, x + w - r.br, y + h);
+                    this.lineTo(x + r.bl, y + h);
+                    this.quadraticCurveTo(x, y + h, x, y + h - r.bl);
+                    this.lineTo(x, y + r.tl);
+                    this.quadraticCurveTo(x, y, x + r.tl, y);
+                    this.closePath();
+                    return this;
+                };
+            }
+
+            const icon192 = generatePwaIcon(192, '#3b82f6', '#6366f1', '₿', '#ffffff');
+            const icon512 = generatePwaIcon(512, '#3b82f6', '#6366f1', '₿', '#ffffff');
+
+            // ==================== PWA - إنشاء Manifest ====================
+            const manifestData = {
+                name: 'CryptoVault - منصة التداول',
+                short_name: 'CryptoVault',
+                description: 'منصة تداول العملات الرقمية التعليمية',
+                start_url: location.href.split('?')[0],
+                display: 'standalone',
+                orientation: 'portrait',
+                background_color: '#f0f4f8',
+                theme_color: '#3b82f6',
+                lang: 'ar',
+                dir: 'rtl',
+                icons: [{
+                    src: icon192,
+                    sizes: '192x192',
+                    type: 'image/png',
+                    purpose: 'any maskable'
+                }, {
+                    src: icon512,
+                    sizes: '512x512',
+                    type: 'image/png',
+                    purpose: 'any maskable'
+                }],
+                categories: ['finance', 'education'],
+                prefer_related_applications: false,
+                shortcuts: [{
+                    name: 'الرئيسية',
+                    short_name: 'الرئيسية',
+                    description: 'عرض المحفظة',
+                    url: location.href.split('?')[0],
+                    icons: [{ src: icon192, sizes: '192x192' }]
+                }]
+            };
+
+            const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+            const manifestURL = URL.createObjectURL(manifestBlob);
+
+            const manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            manifestLink.href = manifestURL;
+            document.head.appendChild(manifestLink);
+
+            // ==================== PWA - Service Worker ====================
+            const swCode = `
+                const CACHE_NAME = 'cryptovault-v2';
+                const ASSETS = [
+                    '/',
+                    'index.html'
+                ];
+
+                self.addEventListener('install', (event) => {
+                    event.waitUntil(
+                        caches.open(CACHE_NAME).then((cache) => {
+                            return cache.addAll(ASSETS).catch(() => {});
+                        }).then(() => {
+                            return self.skipWaiting();
+                        })
+                    );
+                });
+
+                self.addEventListener('activate', (event) => {
+                    event.waitUntil(
+                        caches.keys().then((keys) => {
+                            return Promise.all(
+                                keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+                            );
+                        }).then(() => {
+                            return self.clients.claim();
+                        })
+                    );
+                });
+
+                self.addEventListener('fetch', (event) => {
+                    if (event.request.method !== 'GET') return;
+                    event.respondWith(
+                        caches.match(event.request).then((cached) => {
+                            const fetchPromise = fetch(event.request).then((response) => {
+                                if (response && response.status === 200) {
+                                    const clone = response.clone();
+                                    caches.open(CACHE_NAME).then((cache) => {
+                                        cache.put(event.request, clone);
+                                    });
+                                }
+                                return response;
+                            }).catch(() => {
+                                return cached || new Response('Offline', { status: 503 });
+                            });
+                            return cached || fetchPromise;
+                        })
+                    );
+                });
+
+                self.addEventListener('message', (event) => {
+                    if (event.data && event.data.type === 'SKIP_WAITING') {
+                        self.skipWaiting();
+                    }
+                });
+            `;
+
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            const swURL = URL.createObjectURL(swBlob);
+
+            let deferredPrompt = null;
+            let isAppInstalled = false;
+
+            // التحقق مما إذا كان التطبيق مثبتاً بالفعل
+            function checkIfInstalled() {
+                if (window.matchMedia('(display-mode: standalone)').matches) {
+                    isAppInstalled = true;
+                    hideAllInstallUI();
+                    return true;
+                }
+                return false;
+            }
+
+            function hideAllInstallUI() {
+                document.querySelectorAll('.install-banner, .header-install-btn, .btn-install').forEach(el => {
+                    el.classList.add('hidden-banner');
+                    if (el.classList.contains('header-install-btn')) el.classList.add('hidden-btn');
+                });
+            }
+
+            function showAllInstallUI() {
+                if (isAppInstalled) return;
+                document.querySelectorAll('.install-banner').forEach(el => el.classList.remove('hidden-banner'));
+                document.querySelectorAll('.btn-install').forEach(el => el.classList.remove('hidden-banner'));
+                document.querySelectorAll('.header-install-btn').forEach(el => el.classList.remove('hidden-btn'));
+            }
+
+            // تسجيل Service Worker
+            function registerSW() {
+                if ('serviceWorker' in navigator) {
+                    // محاولة التسجيل من blob URL (يعمل على الخوادم المحلية و HTTPS)
+                    navigator.serviceWorker.register(swURL, { scope: '/' })
+                        .then((registration) => {
+                            console.log('✅ Service Worker مسجل بنجاح:', registration.scope);
+                            // الاستماع للتحديثات
+                            registration.addEventListener('updatefound', () => {
+                                const newWorker = registration.installing;
+                                if (newWorker) {
+                                    newWorker.addEventListener('statechange', () => {
+                                        if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                            showToast('🔄 تحديث جديد متوفر - أعد تحميل الصفحة', 'install-toast');
+                                        }
+                                    });
+                                }
+                            });
+                        })
+                        .catch((err) => {
+                            console.warn('⚠️ تعذر تسجيل Service Worker (قد يكون الملف مفتوحاً محلياً):', err.message);
+                            // المحاولة بالتسجيل العادي إذا كان هناك ملف sw.js خارجي
+                            navigator.serviceWorker.register('sw.js', { scope: '/' })
+                                .then(() => console.log('✅ تم التسجيل عبر ملف خارجي'))
+                                .catch(() => console.log('ℹ️ Service Worker غير متاح - التطبيق يعمل بدون تخزين مؤقت'));
+                        });
+                }
+            }
+
+            // الاستماع لحدث beforeinstallprompt
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                if (!isAppInstalled) {
+                    showAllInstallUI();
+                    console.log('📲 تثبيت PWA متاح');
+                }
+            });
+
+            // الاستماع لحدث اكتمال التثبيت
+            window.addEventListener('appinstalled', () => {
+                isAppInstalled = true;
+                deferredPrompt = null;
+                hideAllInstallUI();
+                showToast('✅ تم تثبيت التطبيق بنجاح! 🎉', 'success');
+                console.log('🎉 تم تثبيت PWA بنجاح');
+            });
+
+            // دالة التثبيت العامة
+            window.triggerInstall = function() {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then((choiceResult) => {
+                        if (choiceResult.outcome === 'accepted') {
+                            console.log('✅ قبل المستخدم التثبيت');
+                            isAppInstalled = true;
+                            hideAllInstallUI();
+                        } else {
+                            console.log('❌ رفض المستخدم التثبيت');
+                        }
+                        deferredPrompt = null;
+                    });
+                } else if (isAppInstalled) {
+                    showToast('✅ التطبيق مثبت بالفعل', 'success');
+                } else {
+                    // إرشادات بديلة
+                    showToast('📲 افتح القائمة (⋮) ثم اختر "تثبيت التطبيق" أو "Add to Home Screen"', 'install-toast');
+                    // محاولة إظهار تعليمات حسب المتصفح
+                    const ua = navigator.userAgent;
+                    if (/iPhone|iPad|iPod/.test(ua)) {
+                        showToast('📲 على iOS: اضغط زر المشاركة 📤 ثم "Add to Home Screen"', 'install-toast');
+                    } else if (/Android/.test(ua)) {
+                        showToast('📲 اضغط ⋮ ثم "تثبيت التطبيق" أو "Add to Home Screen"', 'install-toast');
+                    }
+                }
+            };
+
+            // ==================== المتغيرات العامة ====================
+            const appContainer = document.getElementById('appContainer');
+            const loginScreen = document.getElementById('loginScreen');
+            const registerScreen = document.getElementById('registerScreen');
+            const platformScreen = document.getElementById('platformScreen');
+            const toast = document.getElementById('toast');
+            let toastTimeout;
+
+            // بيانات العملات الوهمية
+            const cryptoData = [
+                { id: 'btc', name: 'بيتكوين', symbol: 'BTC', price: 67250.32, change: 2.34, iconClass: 'btc',
+                    holdings: 0.0234 },
+                { id: 'eth', name: 'إيثيريوم', symbol: 'ETH', price: 3498.67, change: -1.21, iconClass: 'eth',
+                    holdings: 0.85 },
+                { id: 'sol', name: 'سولانا', symbol: 'SOL', price: 172.45, change: 5.67, iconClass: 'sol',
+                    holdings: 12.5 },
+                { id: 'usdt', name: 'تيثر', symbol: 'USDT', price: 1.00, change: 0.01, iconClass: 'usdt',
+                    holdings: 1500 },
+                { id: 'xrp', name: 'ريبل', symbol: 'XRP', price: 0.6234, change: -0.87, iconClass: 'xrp',
+                    holdings: 0 },
+                { id: 'ada', name: 'كاردانو', symbol: 'ADA', price: 0.4512, change: 3.12, iconClass: 'ada',
+                    holdings: 0 },
+            ];
+
+            let currentUser = null;
+            let priceInterval = null;
+
+            // ==================== دوال المساعدة ====================
+            function showToast(msg, type = '') {
+                clearTimeout(toastTimeout);
+                toast.textContent = msg;
+                toast.className = 'toast ' + type + ' show';
+                if (type === 'install-toast') {
+                    toast.style.cursor = 'pointer';
+                    toast.onclick = function() {
+                        if (deferredPrompt) {
+                            deferredPrompt.prompt();
+                            deferredPrompt.userChoice.then((r) => {
+                                if (r.outcome === 'accepted') {
+                                    isAppInstalled = true;
+                                    hideAllInstallUI();
+                                }
+                                deferredPrompt = null;
+                            });
+                        }
+                    };
+                } else {
+                    toast.style.cursor = 'default';
+                    toast.onclick = null;
+                }
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3500);
+            }
+
+            function generateUID() {
+                const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                let uid = 'UID-';
+                for (let i = 0; i < 8; i++) {
+                    uid += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return uid;
+            }
+
+            function getUsers() {
+                try {
+                    return JSON.parse(localStorage.getItem('cryptoVaultUsers') || '[]');
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveUsers(users) {
+                try {
+                    localStorage.setItem('cryptoVaultUsers', JSON.stringify(users));
+                } catch (e) {
+                    showToast('خطأ في حفظ البيانات', 'error');
+                }
+            }
+
+            function getCurrentSession() {
+                try {
+                    return JSON.parse(localStorage.getItem('cryptoVaultSession') || 'null');
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function saveSession(user) {
+                try {
+                    localStorage.setItem('cryptoVaultSession', JSON.stringify(user));
+                } catch (e) {}
+            }
+
+            function clearSession() {
+                try {
+                    localStorage.removeItem('cryptoVaultSession');
+                } catch (e) {}
+            }
+
+            function getTheme() {
+                try {
+                    return localStorage.getItem('cryptoVaultTheme') || 'light';
+                } catch (e) {
+                    return 'light';
+                }
+            }
+
+            function saveTheme(theme) {
+                try {
+                    localStorage.setItem('cryptoVaultTheme', theme);
+                } catch (e) {}
+            }
+
+            // ==================== التحقق من صحة البيانات ====================
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+
+            function validatePassword(password) {
+                return password.length >= 8 && /[a-zA-Z]/.test(password) && /[0-9]/.test(password);
+            }
+
+            function clearAllErrors() {
+                document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('visible'));
+                document.querySelectorAll('input.error').forEach(el => el.classList.remove('error'));
+            }
+
+            function showFieldError(inputId, errorId) {
+                const input = document.getElementById(inputId);
+                const error = document.getElementById(errorId);
+                if (input) input.classList.add('error');
+                if (error) error.classList.add('visible');
+            }
+
+            // ==================== التنقل بين الشاشات ====================
+            function switchToRegister() {
+                clearAllErrors();
+                document.querySelectorAll('#registerScreen input').forEach(inp => inp.value = '');
+                loginScreen.classList.remove('active');
+                loginScreen.classList.add('hidden');
+                registerScreen.classList.remove('hidden');
+                registerScreen.classList.add('active');
+                document.getElementById('regUsername').focus();
+                if (!isAppInstalled && deferredPrompt) {
+                    document.getElementById('registerInstallBanner').classList.remove('hidden-banner');
+                    document.getElementById('registerInstallBtn').classList.remove('hidden-banner');
+                }
+            }
+
+            function switchToLogin() {
+                clearAllErrors();
+                document.querySelectorAll('#loginScreen input').forEach(inp => inp.value = '');
+                registerScreen.classList.remove('active');
+                registerScreen.classList.add('hidden');
+                loginScreen.classList.remove('hidden');
+                loginScreen.classList.add('active');
+                document.getElementById('loginEmail').focus();
+                if (!isAppInstalled && deferredPrompt) {
+                    document.getElementById('loginInstallBanner').classList.remove('hidden-banner');
+                    document.getElementById('loginInstallBtn').classList.remove('hidden-banner');
+                }
+            }
+
+            window.switchToRegister = switchToRegister;
+            window.switchToLogin = switchToLogin;
+
+            // ==================== تسجيل الدخول ====================
+            window.handleLogin = function() {
+                clearAllErrors();
+                const emailInput = document.getElementById('loginEmail');
+                const passwordInput = document.getElementById('loginPassword');
+                const email = emailInput.value.trim();
+                const password = passwordInput.value;
+                let hasError = false;
+
+                if (!email) {
+                    showFieldError('loginEmail', 'loginEmailError');
+                    hasError = true;
+                }
+                if (!password) {
+                    showFieldError('loginPassword', 'loginPasswordError');
+                    hasError = true;
+                }
+                if (hasError) return;
+
+                const users = getUsers();
+                const user = users.find(u =>
+                    (u.email.toLowerCase() === email.toLowerCase() || u.username.toLowerCase() === email
+                        .toLowerCase()) &&
+                    u.password === password
+                );
+
+                if (user) {
+                    const sessionUser = { ...user };
+                    delete sessionUser.password;
+                    currentUser = sessionUser;
+                    saveSession(sessionUser);
+                    showToast('✅ تم تسجيل الدخول بنجاح', 'success');
+                    openPlatform(sessionUser);
+                } else {
+                    showToast('❌ بيانات الدخول غير صحيحة', 'error');
+                    showFieldError('loginEmail', 'loginEmailError');
+                    showFieldError('loginPassword', 'loginPasswordError');
+                }
+            };
+
+            // ==================== إنشاء الحساب ====================
+            window.handleRegister = function() {
+                clearAllErrors();
+                const usernameInput = document.getElementById('regUsername');
+                const emailInput = document.getElementById('regEmail');
+                const passwordInput = document.getElementById('regPassword');
+                const confirmInput = document.getElementById('regConfirmPassword');
+
+                const username = usernameInput.value.trim();
+                const email = emailInput.value.trim();
+                const password = passwordInput.value;
+                const confirmPassword = confirmInput.value;
+                let hasError = false;
+
+                if (username.length < 3) {
+                    showFieldError('regUsername', 'regUsernameError');
+                    hasError = true;
+                }
+                if (!validateEmail(email)) {
+                    showFieldError('regEmail', 'regEmailError');
+                    hasError = true;
+                }
+                if (!validatePassword(password)) {
+                    showFieldError('regPassword', 'regPasswordError');
+                    hasError = true;
+                }
+                if (password !== confirmPassword) {
+                    showFieldError('regConfirmPassword', 'regConfirmError');
+                    hasError = true;
+                }
+                if (hasError) return;
+
+                const users = getUsers();
+                if (users.find(u => u.email.toLowerCase() === email.toLowerCase())) {
+                    showFieldError('regEmail', 'regEmailError');
+                    document.getElementById('regEmailError').textContent = 'هذا البريد مسجل بالفعل';
+                    document.getElementById('regEmailError').classList.add('visible');
+                    showToast('⚠️ البريد الإلكتروني مسجل بالفعل', 'error');
+                    return;
+                }
+                if (users.find(u => u.username.toLowerCase() === username.toLowerCase())) {
+                    showFieldError('regUsername', 'regUsernameError');
+                    document.getElementById('regUsernameError').textContent = 'اسم المستخدم مستخدم بالفعل';
+                    document.getElementById('regUsernameError').classList.add('visible');
+                    showToast('⚠️ اسم المستخدم مستخدم بالفعل', 'error');
+                    return;
+                }
+
+                const newUser = {
+                    username: username,
+                    email: email,
+                    password: password,
+                    uid: generateUID(),
+                    joinDate: new Date().toISOString().split('T')[0],
+                    holdings: {
+                        btc: 0.0234,
+                        eth: 0.85,
+                        sol: 12.5,
+                        usdt: 1500,
+                        xrp: 0,
+                        ada: 0,
+                    }
+                };
+
+                users.push(newUser);
+                saveUsers(users);
+
+                const sessionUser = { ...newUser };
+                delete sessionUser.password;
+                currentUser = sessionUser;
+                saveSession(sessionUser);
+                showToast('🎉 تم إنشاء الحساب بنجاح', 'success');
+                openPlatform(sessionUser);
+            };
+
+            // ==================== فتح المنصة ====================
+            function openPlatform(user) {
+                currentUser = user;
+                loginScreen.classList.remove('active');
+                loginScreen.classList.add('hidden');
+                registerScreen.classList.remove('active');
+                registerScreen.classList.add('hidden');
+                platformScreen.classList.remove('hidden');
+                platformScreen.classList.add('active');
+
+                updatePlatformUI(user);
+                switchTab('tabHome', document.querySelector('[data-tab="tabHome"]'));
+                startPriceUpdates();
+                updateAllPrices();
+
+                // تحديث واجهة التثبيت
+                if (!isAppInstalled && deferredPrompt) {
+                    document.getElementById('homeInstallBanner').classList.remove('hidden-banner');
+                    document.getElementById('headerInstallBtn').classList.remove('hidden-btn');
+                    document.getElementById('accountInstallBtn').classList.remove('hidden-banner');
+                }
+            }
+
+            function updatePlatformUI(user) {
+                document.getElementById('headerUsername').textContent = user.username;
+                document.getElementById('headerUid').textContent = user.uid;
+                document.getElementById('accountName').textContent = user.username;
+                document.getElementById('accountEmail').textContent = user.email;
+                document.getElementById('accountUid').textContent = user.uid;
+                document.getElementById('accountDate').textContent = user.joinDate || '-';
+                document.getElementById('avatarInitial').textContent = user.username.charAt(0).toUpperCase();
+                updateHoldingsList();
+                updateMarketsList();
+                updateTotalBalance();
+            }
+
+            // ==================== تحديث الأسعار والمحفظة ====================
+            function updateAllPrices() {
+                cryptoData.forEach(c => {
+                    const changePercent = (Math.random() - 0.48) * 2;
+                    const newPrice = c.price * (1 + changePercent / 100);
+                    c.price = Math.max(0.01, parseFloat(newPrice.toFixed(c.symbol === 'USDT' ? 4 : 2)));
+                    c.change = parseFloat((c.change + (Math.random() - 0.5) * 0.6).toFixed(2));
+                    c.change = Math.max(-15, Math.min(15, c.change));
+                });
+                updateHoldingsList();
+                updateMarketsList();
+                updateTotalBalance();
+            }
+
+            function startPriceUpdates() {
+                if (priceInterval) clearInterval(priceInterval);
+                priceInterval = setInterval(() => {
+                    updateAllPrices();
+                    document.getElementById('lastSync').textContent = 'قبل ' + Math.floor(Math.random() * 30 + 1) +
+                        ' ثانية';
+                    document.getElementById('lastBlock').textContent = '#847,' + Math.floor(Math.random() * 900 + 100);
+                }, 4000);
+            }
+
+            function updateTotalBalance() {
+                if (!currentUser) return;
+                let total = 0;
+                cryptoData.forEach(c => {
+                    const holding = currentUser.holdings?.[c.id] || 0;
+                    total += holding * c.price;
+                });
+                document.getElementById('totalBalance').textContent = '$' + total.toLocaleString('en-US', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+                const changeEl = document.getElementById('totalChange');
+                const randomChange = (Math.random() - 0.45) * 6;
+                if (randomChange >= 0) {
+                    changeEl.textContent = '+' + randomChange.toFixed(2) + '% ↑';
+                    changeEl.className = 'balance-change positive';
+                } else {
+                    changeEl.textContent = randomChange.toFixed(2) + '% ↓';
+                    changeEl.className = 'balance-change negative';
+                }
+            }
+
+            function updateHoldingsList() {
+                const container = document.getElementById('holdingsList');
+                if (!container || !currentUser) return;
+                let html = '';
+                cryptoData.forEach(c => {
+                    const holding = currentUser.holdings?.[c.id] || 0;
+                    if (holding > 0) {
+                        const value = holding * c.price;
+                        html += `
+                        <div class="crypto-row">
+                            <div class="crypto-icon ${c.iconClass}">${c.symbol.charAt(0)}</div>
+                            <div class="crypto-info">
+                                <div class="name">${c.name}</div>
+                                <div class="symbol">${holding.toFixed(4)} ${c.symbol}</div>
+                            </div>
+                            <div class="crypto-price">
+                                <div class="price">$${value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
+                                <div class="change ${c.change>=0?'up':'down'}">${c.change>=0?'+':''}${c.change.toFixed(2)}%</div>
+                            </div>
+                        </div>`;
+                    }
+                });
+                if (!html) html =
+                    '<p style="text-align:center;color:var(--text-muted);padding:10px;">لا توجد مقتنيات بعد</p>';
+                container.innerHTML = html;
+            }
+
+            function updateMarketsList() {
+                const container = document.getElementById('marketsList');
+                if (!container) return;
+                let html = '';
+                cryptoData.forEach(c => {
+                    html += `
+                    <div class="crypto-row">
+                        <div class="crypto-icon ${c.iconClass}">${c.symbol.charAt(0)}</div>
+                        <div class="crypto-info">
+                            <div class="name">${c.name}</div>
+                            <div class="symbol">${c.symbol}</div>
+                        </div>
+                        <div class="crypto-price">
+                            <div class="price">$${c.price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4})}</div>
+                            <div class="change ${c.change>=0?'up':'down'}">${c.change>=0?'+':''}${c.change.toFixed(2)}%</div>
+                        </div>
+                        <svg class="sparkline-svg" viewBox="0 0 80 30">
+                            <polyline class="${c.change>=0?'up':'down'}" points="${generateSparklinePoints(c.change>=0)}"/>
+                        </svg>
+                    </div>`;
+                });
+                container.innerHTML = html;
+            }
+
+            function generateSparklinePoints(isUp) {
+                const points = [];
+                const startY = isUp ? 22 : 8;
+                const endY = isUp ? 6 : 24;
+                for (let i = 0; i < 12; i++) {
+                    const x = i * 7.5;
+                    const progress = i / 11;
+                    const baseY = startY + (endY - startY) * progress;
+                    const noise = (Math.random() - 0.5) * 10;
+                    const y = Math.max(1, Math.min(28, baseY + noise));
+                    points.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+                }
+                return points.join(' ');
+            }
+
+            // ==================== تبديل التبويبات ====================
+            window.switchTab = function(tabId, navItem) {
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                const panel = document.getElementById(tabId);
+                if (panel) panel.classList.add('active');
+                if (navItem) navItem.classList.add('active');
+                document.getElementById('mainContent').scrollTop = 0;
+
+                // إظهار بانر التثبيت إذا كان في تبويب الرئيسية
+                if (tabId === 'tabHome' && !isAppInstalled && deferredPrompt) {
+                    document.getElementById('homeInstallBanner').classList.remove('hidden-banner');
+                }
+            };
+
+            // ==================== المزامنة ====================
+            window.syncNow = function() {
+                const btn = document.getElementById('syncBtn');
+                const progress = document.getElementById('syncProgress');
+                if (!btn || !progress) return;
+                btn.disabled = true;
+                btn.textContent = '⏳ جارٍ المزامنة...';
+                progress.style.display = 'block';
+                document.getElementById('syncBadge').style.display = 'none';
+
+                setTimeout(() => {
+                    progress.style.display = 'none';
+                    btn.disabled = false;
+                    btn.textContent = '🔄 مزامنة الآن';
+                    document.getElementById('lastSync').textContent = 'قبل لحظة';
+                    document.getElementById('lastBlock').textContent = '#847,' + Math.floor(Math.random() *
+                        900 + 100);
+                    updateAllPrices();
+                    showToast('✅ تمت المزامنة بنجاح', 'success');
+                }, 2000 + Math.random() * 1500);
+            };
+
+            // ==================== تبديل الوضع الداكن/الفاتح ====================
+            window.toggleTheme = function() {
+                const isDark = document.body.classList.contains('dark-mode');
+                if (isDark) {
+                    document.body.classList.remove('dark-mode');
+                    saveTheme('light');
+                    document.getElementById('themeDot').textContent = '☀️';
+                    const dot2 = document.getElementById('themeDot2');
+                    if (dot2) dot2.textContent = '☀️';
+                    // تحديث theme-color
+                    document.querySelector('meta[name="theme-color"]').content = '#3b82f6';
+                } else {
+                    document.body.classList.add('dark-mode');
+                    saveTheme('dark');
+                    document.getElementById('themeDot').textContent = '🌙';
+                    const dot2 = document.getElementById('themeDot2');
+                    if (dot2) dot2.textContent = '🌙';
+                    document.querySelector('meta[name="theme-color"]').content = '#0f172a';
+                }
+            };
+
+            // ==================== تسجيل الخروج ====================
+            window.handleLogout = function() {
+                if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                    clearSession();
+                    currentUser = null;
+                    if (priceInterval) clearInterval(priceInterval);
+                    priceInterval = null;
+                    platformScreen.classList.remove('active');
+                    platformScreen.classList.add('hidden');
+                    loginScreen.classList.remove('hidden');
+                    loginScreen.classList.add('active');
+                    document.querySelectorAll('#loginScreen input').forEach(inp => inp.value = '');
+                    clearAllErrors();
+                    if (!isAppInstalled && deferredPrompt) {
+                        document.getElementById('loginInstallBanner').classList.remove('hidden-banner');
+                        document.getElementById('loginInstallBtn').classList.remove('hidden-banner');
+                    }
+                    showToast('👋 تم تسجيل الخروج', '');
+                }
+            };
+
+            // ==================== دعم زر Enter ====================
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    if (loginScreen.classList.contains('active')) {
+                        window.handleLogin();
+                    } else if (registerScreen.classList.contains('active')) {
+                        window.handleRegister();
+                    }
+                }
+            });
+
+            // ==================== التهيئة عند التحميل ====================
+            function init() {
+                // تطبيق الوضع
+                const savedTheme = getTheme();
+                if (savedTheme === 'dark') {
+                    document.body.classList.add('dark-mode');
+                    document.getElementById('themeDot').textContent = '🌙';
+                    const dot2 = document.getElementById('themeDot2');
+                    if (dot2) dot2.textContent = '🌙';
+                    document.querySelector('meta[name="theme-color"]').content = '#0f172a';
+                } else {
+                    document.body.classList.remove('dark-mode');
+                    document.getElementById('themeDot').textContent = '☀️';
+                    const dot2 = document.getElementById('themeDot2');
+                    if (dot2) dot2.textContent = '☀️';
+                    document.querySelector('meta[name="theme-color"]').content = '#3b82f6';
+                }
+
+                // تسجيل Service Worker
+                registerSW();
+
+                // التحقق من حالة التثبيت
+                if (checkIfInstalled()) {
+                    hideAllInstallUI();
+                }
+
+                // تحميل الجلسة
+                const session = getCurrentSession();
+                if (session && session.username && session.uid) {
+                    currentUser = session;
+                    openPlatform(session);
+                } else {
+                    platformScreen.classList.remove('active');
+                    platformScreen.classList.add('hidden');
+                    loginScreen.classList.remove('hidden');
+                    loginScreen.classList.add('active');
+                    registerScreen.classList.remove('active');
+                    registerScreen.classList.add('hidden');
+                    // إظهار بانر التثبيت في شاشة تسجيل الدخول إذا كان متاحاً
+                    if (!isAppInstalled && deferredPrompt) {
+                        document.getElementById('loginInstallBanner').classList.remove('hidden-banner');
+                        document.getElementById('loginInstallBtn').classList.remove('hidden-banner');
+                    }
+                }
+
+                // مراقبة تغير حالة العرض (للكشف عن الخروج من وضع standalone)
+                window.matchMedia('(display-mode: standalone)').addEventListener('change', (e) => {
+                    if (e.matches) {
+                        isAppInstalled = true;
+                        hideAllInstallUI();
+                    } else {
+                        isAppInstalled = false;
+                        if (deferredPrompt) {
+                            showAllInstallUI();
+                        }
+                    }
+                });
+            }
+
+            init();
+
+            console.log('✅ منصة CryptoVault التعليمية جاهزة | إصدار PWA 2.0');
+            console.log('📱 ميزات PWA: تثبيت كامل | Service Worker | Manifest | أيقونات مخصصة');
+            console.log('⚠️ تنبيه: هذه المنصة للأغراض التعليمية فقط وهي وهمية بالكامل.');
+            console.log('📋 الميزات: تسجيل دخول | إنشاء حساب | تحقق من البيانات | حفظ البيانات | UID | وضع داكن/فاتح | مزامنة | تثبيت PWA');
+            console.log('📲 إذا كان التثبيت متاحاً، ستظهر أزرار التثبيت تلقائياً.');
+        })();
+    </script>
+</body>
+</html>
